@@ -1,0 +1,326 @@
+<html>
+<head>
+  <title>AR &lt;model-viewer&gt; SU</title>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+    
+    <!-- The following libraries and polyfills are recommended to maximize browser support -->
+    <!-- NOTE: you must adjust the paths as appropriate for your project -->
+    
+    <!-- 💁 OPTIONAL: The :focus-visible polyfill removes the focus ring for some input types -->
+    <script src="https://unpkg.com/focus-visible@5.0.2/dist/focus-visible.js" defer></script>
+  
+  
+  <!-- 💁 Include both scripts below to support all browsers! -->
+
+  <!-- Loads <model-viewer> for modern browsers: -->
+  <script type="module"
+      src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js">
+  </script>
+  
+
+  
+  <script type="module" src="./assets/scripts/js/model-viewer.min.js"></script>
+  <script nomodule src="./assets/scripts/js/model-viewer-legacy.js"></script>
+</head>
+<body>
+
+<!-- transparent background-->
+<div class="demo" style="background: #ffffff; overflow-x: hidden;">
+<model-viewer
+	src="./assets/models/Skull.glb"
+	ios-src="./assets/models/Skull.usdc"
+	poster="./assets/img/Skull.png"
+	shadow-intensity="1"
+	ar
+	ar-scale="fixed"
+	style="width: 100%; height: 100%; margin: 0"
+	camera-controls
+	alt="A 3D model carousel"
+	xr-environment
+	autoplay
+>
+  <!--<a class="button mail-button" href="mailto:" style="display: flex; justify-content: center; margin-top: 1em;" target="_blank">
+    <img style="height: 100%; margin-right: 0.5rem" src="./assets/img/mail.png" alt="mail"/>
+    Kontakta oss
+  </a>-->
+  <button slot="ar-button" id="ar-button">
+    Se i ditt utrymme
+  </button>
+
+  <div id="ar-prompt">
+    <img src="./assets/img/hand.png">
+  </div>
+
+  <div class="slider">
+    <div class="slides">
+	<button class="slide" onclick="switchSrc(this, 'Astronaut')" style="background-image: url('./assets/img/Jaw.png');">
+    </button>
+	<button class="slide" onclick="switchSrc(this, 'Horse')" style="background-image: url('./assets/img/Lower_teeth.png');">
+    </button>
+	<button class="slide" onclick="switchSrc(this, 'robot')" style="background-image: url('./assets/img/Skull.png');">
+    </button>
+	<button class="slide" onclick="switchSrc(this, 'robot')" style="background-image: url('./assets/img/Skull_full.png');">
+    </button>
+	<button class="slide" onclick="switchSrc(this, 'robot')" style="background-image: url('./assets/img/Vertebrae.png');">
+    </button>
+	</div>
+  </div>
+  
+    <!--<button
+        slot="hotspot-1"
+        class="hotspot"
+        data-position="0.009m 0.14m 0.02m"
+        data-normal="0.77m 0.64m -0.08m"
+        data-visibility-attribute="visible"
+    >
+        <span class="info"></span>
+    </button>
+    <button
+        slot="hotspot-2"
+        class="hotspot"
+        data-position="0.03m 0.132m 0.148m"
+        data-normal="0.33m 0.13m 0.93m"
+        data-visibility-attribute="visible"
+    >
+        <span class="info"></span>
+    </button>
+    <button
+        slot="hotspot-3"
+        class="hotspot"
+        data-position="0m 0.258m -0.142m"
+        data-normal="0m 0.26m -0.97m"
+        data-visibility-attribute="visible"
+    >
+        <span class="info"></span>
+    </button>-->
+  
+</model-viewer>
+</div>
+
+<script type="module">
+  const modelViewer = document.querySelector("model-viewer");
+
+  window.switchSrc = (element, name) => {
+    const base = "./assets/models/" + name;
+    modelViewer.src = base + '.glb';
+    modelViewer.iosSrc = base + '.usdz';
+    modelViewer.poster = base + '.png';
+    const slides = document.querySelectorAll(".slide");
+    slides.forEach((element) => {element.classList.remove("selected");});
+    element.classList.add("selected");
+  };
+
+  document.querySelector(".slider").addEventListener('beforexrselect', (ev) => {
+    // Keep slider interactions from affecting the XR scene.
+    ev.preventDefault();
+  });
+</script>
+
+<style>
+
+  body {
+    Google Sans, Noto, Roboto, Helvetica Neue, sans-serif;
+    font-weight: normal;
+  }
+  
+  /* This keeps child nodes hidden while the element loads */
+  :not(:defined) > * {
+    display: none;
+  }
+
+  .mail-button {
+    display: flex;
+    justify-content:center;
+    align-items: center;
+    max-width: min-content;
+    margin: 0 auto;
+    padding: 0.5rem 1rem;
+    margin-top: .5em;
+    height: 2rem;
+    width: min-content;
+  }
+
+  .button {
+    display: inline-block;
+    line-height: inherit;
+    white-space: nowrap;
+    vertical-align: middle;
+    text-align: center;
+    font-family: rajdhani,sans-serif;
+    text-transform: uppercase;
+    font-size: 100%;
+    text-decoration: none;	
+    border-radius: .25em;
+    border: 0;
+    outline: 0;
+    background-color: #ABCDEF;
+    color: #257FD9;	
+    cursor: pointer;
+    -webkit-transition: -webkit-transform .2s cubic-bezier(.55,0,.1,1);
+    transition: -webkit-transform .2s cubic-bezier(.55,0,.1,1);
+    transition: transform .2s cubic-bezier(.55,0,.1,1);
+    transition: transform .2s cubic-bezier(.55,0,.1,1),-webkit-transform .2s cubic-bezier(.55,0,.1,1);
+    weight: 700;
+  }
+
+  model-viewer {
+    overflow-x: hidden;
+    --poster-color: #fff;
+	background: rgba(240, 243, 245, 0.1);
+	width: 100%
+}
+  }
+
+  #ar-button {
+    background-image: url("./ic_view_in_ar_new_googblue_48dp.png");
+    background-repeat: no-repeat;
+    background-size: 20px 20px;
+    background-position: 12px 50%;
+    background-color: #fff;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    bottom: 132px;
+    padding: 0px 16px 0px 40px;
+    font-family: Roboto Regular, Helvetica Neue, sans-serif;
+    font-size: 14px;
+    color:#4285f4;
+    height: 36px;
+    line-height: 36px;
+    border-radius: 18px;
+    border: 1px solid #DADCE0;
+  }
+
+  #ar-button:active {
+    background-color: #E8EAED;
+  }
+
+  #ar-button:focus {
+    outline: none;
+  }
+
+  #ar-button:focus-visible {
+    outline: 1px solid #4285f4;
+  }
+
+  @keyframes circle {
+    from { transform: translateX(-50%) rotate(0deg) translateX(50px) rotate(0deg); }
+    to   { transform: translateX(-50%) rotate(360deg) translateX(50px) rotate(-360deg); }
+  }
+
+  @keyframes elongate {
+    from { transform: translateX(100px); }
+    to   { transform: translateX(-100px); }
+  }
+
+  /*model-viewer > #ar-prompt {
+    position: absolute;
+    left: 50%;
+    bottom: 175px;
+    animation: elongate 2s infinite ease-in-out alternate;
+    display: none;
+  }
+
+  model-viewer[ar-status="session-started"] > #ar-prompt {
+    display: block;
+  }*/
+
+  model-viewer > #ar-prompt > img {
+    animation: circle 4s linear infinite;
+  }
+
+  .slider {
+    width: 100%;
+    text-align: center;
+    overflow: hidden;
+    position: absolute;
+    bottom: 16px;
+  }
+
+  .slides {
+    display: flex;
+    justify-content: center;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .slide {
+    scroll-snap-align: start;
+    flex-shrink: 0;
+    width: 100px;
+    height: 100px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: #fff;
+    margin-right: 10px;
+    border-radius: 10px;
+    border: 2px solid #DCEBF5 ;
+    display: flex;
+  }
+
+  .slide.selected {
+    border: 2px solid #4285f4;
+  }
+
+  .slide:focus {
+    outline: none;
+  }
+
+  .slide:focus-visible {
+    outline: 1px solid #4285f4;
+  }
+
+    .hotspot {
+      position: relative;
+      background: #ddd;
+      border-radius: 32px;
+      box-sizing: border-box;
+      border: 0;
+      --min-hotspot-opacity: 0.5;
+      width: 24px;
+      height: 24px;
+      padding: 8px;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+    }
+    .hotspot:focus {
+      border: 4px solid rgb(0, 128, 200);
+      width: 32px;
+      height: 32px;
+      outline: none;
+    }
+    .hotspot > * {
+      transform: translateY(-50%);
+      opacity: 1;
+    }
+    .hotspot:not([data-visible]) > * {
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(calc(-50% + 4px));
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .info {
+      display: block;
+      position: absolute;
+      font-family: Futura, Helvetica Neue, sans-serif;
+      color: rgba(0, 0, 0, 0.8);
+      font-weight: 700;
+      font-size: 18px;
+      max-width: 128px;
+      padding: 0.5em 1em;
+      background: #ddd;
+      border-radius: 4px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+      left: calc(100% + 1em);
+      top: 50%;
+    }
+
+</style>
+</body>
+</html>
