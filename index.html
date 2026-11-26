@@ -1,87 +1,129 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-  <title>AR &lt;model-viewer&gt; SU</title>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="color-scheme" content="light dark">
 
-  <!-- CSS component-->
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css"
-    integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet"
-    integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
+  <title>AR Anatomy Viewer — interactive 3D & AR medical models</title>
+  <meta name="description" content="Explore anatomical 3D models — skull, jaw, teeth, vertebrae — in your browser and in AR. Free, open, and built for medical and dental education.">
+  <link rel="canonical" href="https://dnzengou.github.io/ar-model-viewer-su/">
 
-  <!-- Custom Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Lato" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css?family=Catamaran:100,200,300,400,500,600,700,800,900" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css?family=Muli" rel="stylesheet">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AR Anatomy Viewer">
+  <meta property="og:title" content="AR Anatomy Viewer">
+  <meta property="og:description" content="Interactive 3D & AR anatomical models for medical and dental learners.">
+  <meta property="og:image" content="./assets/img/ar-model-viewer.png">
+  <meta property="og:url" content="https://dnzengou.github.io/ar-model-viewer-su/">
+  <meta name="twitter:card" content="summary_large_image">
 
+  <link rel="icon" href="./assets/img/ar-model-viewer.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+
+  <script type="application/ld+json" id="ld-site">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AR Anatomy Viewer",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires a modern browser with WebGL. AR requires WebXR (Android) or AR Quick Look (iOS).",
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+    "audience": {"@type": "EducationalAudience", "educationalRole": ["student", "teacher", "clinician"]},
+    "about": [
+      {"@type": "AnatomicalStructure", "name": "Skull"},
+      {"@type": "AnatomicalStructure", "name": "Mandible"},
+      {"@type": "AnatomicalStructure", "name": "Teeth"},
+      {"@type": "AnatomicalStructure", "name": "Vertebral column"}
+    ]
+  }
+  </script>
+  <script type="application/ld+json" id="ld-model"></script>
 </head>
 
 <body>
+  <a class="skip" href="#viewer">Skip to viewer</a>
 
-  <!--<nav class="navbar fixed-top navbar-light bg-light">
-    <a class="navbar-brand" href="#"><b>Model Viewer</b></a>
-  </nav>-->
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">◉</span>
+      <strong>AR Anatomy Viewer</strong>
+    </div>
+    <nav class="top-actions" aria-label="Primary">
+      <button id="help-btn" class="btn ghost" type="button" aria-label="Show onboarding tour">Guide</button>
+      <button id="ai-btn" class="btn primary" type="button" aria-expanded="false" aria-controls="ai-panel">Ask the guide</button>
+    </nav>
+  </header>
 
-  <div id="card">
-    <!-- skybox-image="assets/img/bg1.png"-->
-    <!--<model-viewer bounds="tight" enable-pan src="./assets/models/Skull.glb" ar
-        ar-modes="webxr scene-viewer quick-look" camera-controls environment-image="neutral" poster="poster.webp"
-        shadow-intensity="1" auto-rotate></model-viewer>-->
+  <main>
+    <section id="viewer" class="viewer-card" aria-label="3D model viewer">
+      <model-viewer id="mv"
+        src="./assets/models/Skull.glb"
+        ios-src="./assets/models/Skull.usdc"
+        alt="A 3D model of a human skull"
+        ar ar-modes="webxr scene-viewer quick-look"
+        camera-controls enable-pan auto-rotate
+        shadow-intensity="1"
+        exposure="1"
+        environment-image="neutral"
+        loading="eager"
+        reveal="auto"
+        allow="xr-spatial-tracking"
+        xr-environment>
+        <div slot="progress-bar" class="progress"><div class="bar"></div></div>
+        <button slot="ar-button" class="ar-btn" type="button">View in AR</button>
+      </model-viewer>
 
-    <model-viewer src="./assets/models/Skull.glb" enable-pan ar ar-modes="webxr scene-viewer quick-look" camera-controls
-      alt="A 3D model of a skull" ios-src="./assets/models/Skull.usdc" shadow-intensity="1" auto-rotate
-      allow="xr-spatial-tracking" xr-environment>
-    </model-viewer>
+      <div class="viewer-meta">
+        <h1 id="model-title">Human Skull</h1>
+        <p id="model-desc">The cranial bones protecting the brain and shaping the face.</p>
+        <ul class="facts" id="model-facts"></ul>
+      </div>
+    </section>
 
-  </div>
+    <section class="picker" aria-label="Choose a model">
+      <div class="slides" id="slides" role="tablist"></div>
+    </section>
+  </main>
 
+  <aside id="ai-panel" class="ai-panel" aria-hidden="true" aria-label="AI guide">
+    <header>
+      <strong>Guide</strong>
+      <button class="icon-btn" id="ai-close" aria-label="Close guide">×</button>
+    </header>
+    <div class="ai-log" id="ai-log" aria-live="polite"></div>
+    <div class="ai-suggest" id="ai-suggest"></div>
+    <form id="ai-form" autocomplete="off">
+      <input id="ai-input" type="text" placeholder="Ask about this model…" aria-label="Ask about this model">
+      <button class="btn primary" type="submit">Ask</button>
+    </form>
+  </aside>
 
-
-  <div class="slider">
-    <div class="slides">
-      <button class="slide" onclick="switchSrc(this, 'Jaw')" style="background-image: url('./assets/img/Jaw.png');">
-      </button>
-      <button class="slide" onclick="window.location.href='Lower_teeth.html';"
-        style="background-image: url('./assets/img/Lower_teeth.png');">
-      </button>
-      <button class="slide" onclick="window.location.href='index.html';"
-        style="background-image: url('./assets/img/Skull.png');">
-      </button>
-      <button class="slide" onclick="window.location.href='Skull_full.html';"
-        style="background-image: url('./assets/img/Skull_full.png');">
-      </button>
-      <button class="slide" onclick="window.location.href='Vertebrae.html';"
-        style="background-image: url('./assets/img/Vertebrae.png');">
-      </button>
-      <!--<button class="slide" onclick="switchSrc(this, 'Vertebrae')"
-          style="background-image: url('./assets/img/Vertebrae.png');">
-        </button>-->
+  <div id="tour" class="tour" hidden>
+    <div class="tour-card">
+      <h2 id="tour-title">Welcome</h2>
+      <p id="tour-body"></p>
+      <div class="tour-nav">
+        <button id="tour-skip" class="btn ghost" type="button">Skip</button>
+        <button id="tour-next" class="btn primary" type="button">Next</button>
+      </div>
     </div>
   </div>
 
-
-  <footer>
-
-    <!--<span>
-    <div class="small text-center text-muted">
-      <p>&copy; 2022 <a href="https://ar-model-viewer-su.dnzengou.repl.co/" style="color:#F4623A" target="_blank"> AR
-          Model Viewer </a>
-      </p>
-  </span>-->
-
+  <footer class="foot">
+    <small>Open source · <a href="./llms.txt">llms.txt</a> · <a href="./sitemap.xml">sitemap</a> · <a href="./.well-known/agent.json">agent.json</a></small>
   </footer>
 
-
-  <!-- 💁 Include both scripts below to support all browsers! -->
-
-  <!-- Loads <model-viewer> for modern browsers: -->
-  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js">
-  </script>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+  <script type="module" src="./app.js"></script>
 </body>
-
 </html>
