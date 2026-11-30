@@ -1,0 +1,14 @@
+{
+  "name": "AR Anatomy Viewer",
+  "short_name": "AR Anatomy",
+  "description": "Interactive 3D and AR viewer for anatomical models.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "icons": [
+    { "src": "./assets/img/ar-model-viewer.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ],
+  "categories": ["education", "medical", "utilities"]
+}

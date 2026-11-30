@@ -1,0 +1,16 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "AR Anatomy Viewer",
+  "name_for_model": "ar_anatomy_viewer",
+  "description_for_human": "Browse interactive 3D and AR anatomical models.",
+  "description_for_model": "Agent-facing manifest for an educational 3D/AR viewer. Use the sitemap at /sitemap.xml and the model list at /llms.txt to enumerate anatomical models. Each model is addressable by hash route (/#/<slug>). Outputs are educational, not clinical.",
+  "auth": { "type": "none" },
+  "api": {
+    "type": "openapi",
+    "url": "https://dnzengou.github.io/ar-model-viewer-su/.well-known/agent.json",
+    "is_user_authenticated": false
+  },
+  "logo_url": "https://dnzengou.github.io/ar-model-viewer-su/assets/img/ar-model-viewer.png",
+  "contact_email": "noreply@example.com",
+  "legal_info_url": "https://creativecommons.org/licenses/by/4.0/"
+}

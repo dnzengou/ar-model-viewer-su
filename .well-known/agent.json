@@ -1,0 +1,34 @@
+{
+  "schema_version": "0.1",
+  "name": "AR Anatomy Viewer",
+  "description": "Educational 3D and AR viewer for anatomical models (skull, jaw, teeth, vertebrae).",
+  "url": "https://dnzengou.github.io/ar-model-viewer-su/",
+  "contact": "https://github.com/dnzengou/ar-model-viewer-su",
+  "license": "CC-BY-4.0",
+  "provider": {
+    "name": "dnzengou",
+    "url": "https://github.com/dnzengou"
+  },
+  "capabilities": [
+    {
+      "id": "list_models",
+      "description": "List available anatomical 3D models with slug, title, region, and license.",
+      "method": "GET",
+      "endpoint": "/llms.txt"
+    },
+    {
+      "id": "render_model",
+      "description": "Open a model in the viewer by hash route (#/<slug>).",
+      "method": "GET",
+      "endpoint": "/",
+      "parameters": {
+        "slug": ["skull", "skull-full", "jaw", "lower-teeth", "vertebrae"]
+      }
+    }
+  ],
+  "content_types": ["text/html", "model/gltf-binary", "model/vnd.usdz+zip"],
+  "disallowed_uses": [
+    "Clinical diagnosis or treatment planning",
+    "Attribution of medical authority to this project"
+  ]
+}
