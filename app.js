@@ -200,54 +200,16 @@ function buildSlides() {
   });
 }
 
-// ---------- Onboarding tour ----------
-
-const TOUR = [
-  { title: 'Rotate & pan', body: 'Drag to rotate. Right-click or two-finger drag to pan. Scroll or pinch to zoom.' },
-  { title: 'View in AR', body: 'On a phone, tap "View in AR" to place the model in your space.' },
-  { title: 'Ask the guide', body: 'Tap "Ask the guide" for a quick primer on any selected model.' },
-];
-
-function initTour() {
-  const tour = document.getElementById('tour');
-  const title = document.getElementById('tour-title');
-  const body = document.getElementById('tour-body');
-  const next = document.getElementById('tour-next');
-  const skip = document.getElementById('tour-skip');
-  let i = 0;
-
-  const show = () => {
-    const step = TOUR[i];
-    title.textContent = `${i + 1}. ${step.title}`;
-    body.textContent = step.body;
-    next.textContent = i === TOUR.length - 1 ? 'Got it' : 'Next';
-    tour.hidden = false;
-  };
-  const done = () => {
-    tour.hidden = true;
-    try { localStorage.setItem('mv-tour-done', '1'); } catch {}
-  };
-
-  next.addEventListener('click', () => {
-    if (i < TOUR.length - 1) { i++; show(); } else done();
-  });
-  skip.addEventListener('click', done);
-
-  document.getElementById('help-btn').addEventListener('click', () => { i = 0; show(); });
-
-  let seen = false;
-  try { seen = localStorage.getItem('mv-tour-done') === '1'; } catch {}
-  if (!seen) show();
-}
-
 // ---------- Local AI guide (offline keyword stub) ----------
 
 const AI_SUGGEST = [
   'What am I looking at?',
+  'How do I view it in AR?',
   'Key features?',
   'Clinical relevance?',
-  'How accurate is this model?',
 ];
+
+const WELCOME = "Hi! I'm your guide. Ask me about this model, or tap a suggestion below. Drag to rotate, scroll to zoom, and tap “View in AR” on your phone.";
 
 function answerFor(slug, q) {
   const m = MODELS[slug];
@@ -327,9 +289,23 @@ function escapeHTML(s) {
 
 buildSlides();
 render(currentSlug());
-initTour();
 initAI();
+greetOnce();
 window.addEventListener('hashchange', () => render(currentSlug()));
+
+function greetOnce() {
+  let seen = false;
+  try { seen = localStorage.getItem('companion-greeted') === '1'; } catch {}
+  const log = document.getElementById('ai-log');
+  log.insertAdjacentHTML('beforeend', `<div class="msg bot"><span>${escapeHTML(WELCOME)}</span></div>`);
+  if (seen) return;
+  const panel = document.getElementById('ai-panel');
+  const openBtn = document.getElementById('ai-btn');
+  panel.classList.add('open');
+  panel.setAttribute('aria-hidden', 'false');
+  openBtn.setAttribute('aria-expanded', 'true');
+  try { localStorage.setItem('companion-greeted', '1'); } catch {}
+}
 
 mv.addEventListener('error', () => {
   descEl.textContent = 'Could not load this model. Check your connection and try another from the picker below.';

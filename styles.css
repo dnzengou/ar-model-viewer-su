@@ -181,23 +181,6 @@ model-viewer[loaded] .progress { opacity: 0; }
 }
 #ai-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 
-/* Tour */
-.tour {
-  position: fixed; inset: 0;
-  background: rgba(10, 15, 40, 0.55);
-  display: flex; align-items: center; justify-content: center;
-  padding: 1rem; z-index: 50;
-}
-.tour-card {
-  background: var(--surface); color: var(--fg);
-  max-width: 420px; width: 100%;
-  padding: 1.4rem; border-radius: var(--radius);
-  box-shadow: var(--shadow);
-}
-.tour-card h2 { margin: 0 0 0.4rem; font-size: 1.15rem; }
-.tour-card p { margin: 0 0 1rem; color: var(--muted); }
-.tour-nav { display: flex; justify-content: space-between; gap: 0.5rem; }
-
 /* Footer */
 .foot { text-align: center; padding: 1.5rem 1rem 2rem; color: var(--muted); }
 .foot a { color: inherit; }
